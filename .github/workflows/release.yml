@@ -1,0 +1,123 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  # ── Linux ──────────────────────────────────────────────────────────────────
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install system deps
+        run: sudo apt-get install -y libasound2-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev wget
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Build .deb
+        run: |
+          cargo install cargo-deb
+          cargo deb
+
+      - name: Build AppImage
+        run: |
+          wget -q "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage" -O /tmp/appimagetool
+          chmod +x /tmp/appimagetool
+          mkdir -p /tmp/resonant.AppDir/usr/bin
+          cp target/release/resonant /tmp/resonant.AppDir/usr/bin/
+          cp assets/resonant.desktop /tmp/resonant.AppDir/
+          cp assets/resonant.png     /tmp/resonant.AppDir/resonant.png
+          printf '#!/bin/bash\nexec "$(dirname "$0")/usr/bin/resonant" "$@"\n' > /tmp/resonant.AppDir/AppRun
+          chmod +x /tmp/resonant.AppDir/AppRun
+          mkdir -p release-artifacts
+          ARCH=x86_64 /tmp/appimagetool /tmp/resonant.AppDir release-artifacts/Resonant-${{ github.ref_name }}-x86_64.AppImage
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            target/debian/*.deb
+            release-artifacts/*.AppImage
+
+  # ── Windows ────────────────────────────────────────────────────────────────
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Package installer
+        run: |
+          choco install innosetup -y
+          iscc installer.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: installer-output/*.exe
+
+  # ── Android ────────────────────────────────────────────────────────────────
+  android:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Android targets
+        run: |
+          rustup target add aarch64-linux-android
+          rustup target add armv7-linux-androideabi
+          rustup target add x86_64-linux-android
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
+
+      - name: Build native libs
+        run: |
+          export ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/$(ls $ANDROID_SDK_ROOT/ndk | sort -V | tail -1)
+          cargo ndk \
+            -t aarch64-linux-android \
+            -t armv7-linux-androideabi \
+            -t x86_64-linux-android \
+            -o android/app/src/main/jniLibs \
+            build --release
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: android/app/build/outputs/apk/release/*.apk
+
+  # ── Release ────────────────────────────────────────────────────────────────
+  release:
+    needs: [linux, windows, android]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            linux/*
+            windows/*
+            android/*

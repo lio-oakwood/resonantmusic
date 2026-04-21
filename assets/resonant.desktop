@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Resonant
+Comment=Lightweight music player
+Exec=resonant
+Icon=resonant
+Terminal=false
+Type=Application
+Categories=Audio;Music;Player;AudioVideo;
+Keywords=music;player;audio;mp3;flac;
+StartupNotify=true

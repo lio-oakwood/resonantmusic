@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonant — Lightweight Music Player</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- BACKGROUND ART -->
+<div class="bg-art" aria-hidden="true">
+
+  <!-- vinyl 1 — top right -->
+  <svg class="bg-vinyl bv-1" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="196" fill="none" stroke="#dc5040" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="183" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="170" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="157" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="144" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="131" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="118" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="105" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="92"  fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="79"  fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="70"  fill="#dc5040" fill-opacity="0.15"/>
+    <circle cx="200" cy="200" r="70"  fill="none" stroke="#dc5040" stroke-width="2"/>
+    <circle cx="200" cy="200" r="35"  fill="none" stroke="#dc5040" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="12"  fill="#dc5040"/>
+  </svg>
+
+  <!-- vinyl 2 — mid left -->
+  <svg class="bg-vinyl bv-2" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="196" fill="none" stroke="#dc5040" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="183" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="170" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="157" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="144" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="131" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="118" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="105" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="92"  fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="79"  fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="70"  fill="#dc5040" fill-opacity="0.15"/>
+    <circle cx="200" cy="200" r="70"  fill="none" stroke="#dc5040" stroke-width="2"/>
+    <circle cx="200" cy="200" r="35"  fill="none" stroke="#dc5040" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="12"  fill="#dc5040"/>
+  </svg>
+
+  <!-- vinyl 3 — bottom right -->
+  <svg class="bg-vinyl bv-3" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="196" fill="none" stroke="#dc5040" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="183" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="170" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="157" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="144" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="131" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="118" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="105" fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="92"  fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="79"  fill="none" stroke="#dc5040" stroke-width="0.9"/>
+    <circle cx="200" cy="200" r="70"  fill="#dc5040" fill-opacity="0.15"/>
+    <circle cx="200" cy="200" r="70"  fill="none" stroke="#dc5040" stroke-width="2"/>
+    <circle cx="200" cy="200" r="35"  fill="none" stroke="#dc5040" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="12"  fill="#dc5040"/>
+  </svg>
+
+  <!-- sound waves -->
+  <svg class="bg-wave bw-1" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,35 C60,8 120,8 180,35 C240,62 300,62 360,35 C420,8 480,8 540,35 C600,62 660,62 720,35 C780,8 840,8 900,35 C960,62 1020,62 1080,35 C1140,8 1200,8 1260,35 C1320,62 1380,62 1440,35" fill="none" stroke="#dc5040" stroke-width="1.5"/>
+  </svg>
+  <svg class="bg-wave bw-2" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,35 C80,5 160,5 240,35 C320,65 400,65 480,35 C560,5 640,5 720,35 C800,65 880,65 960,35 C1040,5 1120,5 1200,35 C1280,65 1360,65 1440,35" fill="none" stroke="#dc5040" stroke-width="1.5"/>
+  </svg>
+
+  <!-- floating music notes -->
+  <svg class="bg-note bn-1" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="14" cy="63" rx="13" ry="9" transform="rotate(-20 14 63)" fill="#dc5040"/>
+    <rect x="25" y="12" width="3" height="52" rx="1.5" fill="#dc5040"/>
+    <path d="M28,12 C28,12 56,18 56,32 C56,42 28,42 28,42 Z" fill="#dc5040"/>
+  </svg>
+  <svg class="bg-note bn-2" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="12" cy="65" rx="12" ry="8" transform="rotate(-20 12 65)" fill="#dc5040"/>
+    <rect x="22" y="15" width="3" height="50" rx="1.5" fill="#dc5040"/>
+    <ellipse cx="46" cy="60" rx="12" ry="8" transform="rotate(-20 46 60)" fill="#dc5040"/>
+    <rect x="56" y="15" width="3" height="46" rx="1.5" fill="#dc5040"/>
+    <rect x="22" y="15" width="37" height="5" rx="2.5" fill="#dc5040"/>
+  </svg>
+  <svg class="bg-note bn-3" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="14" cy="63" rx="13" ry="9" transform="rotate(-20 14 63)" fill="#dc5040"/>
+    <rect x="25" y="12" width="3" height="52" rx="1.5" fill="#dc5040"/>
+    <path d="M28,12 C28,12 56,18 56,32 C56,42 28,42 28,42 Z" fill="#dc5040"/>
+  </svg>
+
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <rect width="512" height="512" rx="80" fill="#DC5040"/>
+      <circle cx="256" cy="256" r="140" fill="none" stroke="white" stroke-width="28"/>
+      <circle cx="256" cy="256" r="60"  fill="none" stroke="white" stroke-width="20"/>
+      <circle cx="256" cy="256" r="18"  fill="white"/>
+      <rect x="248" y="96" width="16" height="100" rx="8" fill="white"/>
+    </svg>
+    <span class="nav-logo-text"><span class="brand-text">Resonant</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#formats">Formats</a>
+    <a href="#donate">Donate</a>
+    <a href="#download" class="btn btn-primary" style="padding:8px 18px;font-size:13px;">Download</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">v0.1.0 · Free &amp; Open Source</div>
+
+  <svg class="hero-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <rect width="512" height="512" rx="80" fill="#DC5040"/>
+    <circle cx="256" cy="256" r="140" fill="none" stroke="white" stroke-width="28"/>
+    <circle cx="256" cy="256" r="60"  fill="none" stroke="white" stroke-width="20"/>
+    <circle cx="256" cy="256" r="18"  fill="white"/>
+    <rect x="248" y="96" width="16" height="100" rx="8" fill="white"/>
+  </svg>
+
+  <h1>The Music Player<br><span>That Tags Itself.</span></h1>
+  <p class="hero-sub">
+    Lightweight, offline, and completely free. Resonant auto-tags your entire library on launch — no manual work, no cloud, no cost.
+  </p>
+
+  <div class="hero-actions">
+    <a href="ResonantSetup.exe" class="btn btn-primary btn-download" download>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download for Windows — Free
+    </a>
+    <a href="https://github.com/leonarman01/resonant" class="btn btn-ghost">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-1.93c-3.19.69-3.86-1.54-3.86-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.14 1.17a10.93 10.93 0 0 1 2.86-.39c.97.01 1.95.13 2.86.39 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55C20.22 21.38 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z"/>
+      </svg>
+      View Source
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">&lt; 1s</span>
+      <span class="hero-stat-label">startup</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">~5 MB</span>
+      <span class="hero-stat-label">install size</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">Auto</span>
+      <span class="hero-stat-label">tags your library</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">Free</span>
+      <span class="hero-stat-label">forever</span>
+    </div>
+  </div>
+</section>
+
+<!-- APP MOCKUP -->
+<div class="mockup-wrap">
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="mockup-body">
+      <div class="mock-sidebar">
+        <div class="mock-sidebar-label">Library</div>
+        <div class="mock-item active"><span class="mock-item-dot"></span> All Tracks</div>
+        <div class="mock-item"><span class="mock-item-dot"></span> Albums</div>
+        <div class="mock-item"><span class="mock-item-dot"></span> Artists</div>
+        <div class="mock-sidebar-label" style="margin-top:16px;">Playlists</div>
+        <div class="mock-item"><span class="mock-item-dot"></span> Late Nights</div>
+        <div class="mock-item"><span class="mock-item-dot"></span> Focus</div>
+        <div class="mock-item"><span class="mock-item-dot"></span> Favourites</div>
+      </div>
+      <div class="mock-main">
+        <div class="mock-track playing">
+          <span class="mock-track-num">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#dc5040"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </span>
+          <div class="mock-thumb">
+            <svg width="16" height="16" viewBox="0 0 512 512"><rect width="512" height="512" rx="80" fill="#DC5040"/><circle cx="256" cy="256" r="140" fill="none" stroke="white" stroke-width="28"/><circle cx="256" cy="256" r="18" fill="white"/></svg>
+          </div>
+          <div class="mock-track-info">
+            <div class="mock-track-title" style="color:#dc5040">Midnight Drive</div>
+            <div class="mock-track-artist">Neon Highways</div>
+          </div>
+          <span class="mock-track-dur">3:47</span>
+        </div>
+        <div class="mock-track">
+          <span class="mock-track-num">2</span>
+          <div class="mock-thumb"></div>
+          <div class="mock-track-info">
+            <div class="mock-track-title">Glass Coast</div>
+            <div class="mock-track-artist">Wavelines</div>
+          </div>
+          <span class="mock-track-dur">4:12</span>
+        </div>
+        <div class="mock-track">
+          <span class="mock-track-num">3</span>
+          <div class="mock-thumb"></div>
+          <div class="mock-track-info">
+            <div class="mock-track-title">Fading Signal</div>
+            <div class="mock-track-artist">The Drift</div>
+          </div>
+          <span class="mock-track-dur">5:01</span>
+        </div>
+        <div class="mock-track">
+          <span class="mock-track-num">4</span>
+          <div class="mock-thumb"></div>
+          <div class="mock-track-info">
+            <div class="mock-track-title">Parallel Lines</div>
+            <div class="mock-track-artist">Echo Static</div>
+          </div>
+          <span class="mock-track-dur">3:29</span>
+        </div>
+        <div class="mock-track">
+          <span class="mock-track-num">5</span>
+          <div class="mock-thumb"></div>
+          <div class="mock-track-info">
+            <div class="mock-track-title">Soft Interference</div>
+            <div class="mock-track-artist">Aurelius</div>
+          </div>
+          <span class="mock-track-dur">6:18</span>
+        </div>
+      </div>
+    </div>
+    <div class="mock-footer">
+      <div class="mock-playing-thumb">
+        <svg width="20" height="20" viewBox="0 0 512 512"><circle cx="256" cy="256" r="200" fill="none" stroke="white" stroke-width="28"/><circle cx="256" cy="256" r="18" fill="white"/></svg>
+      </div>
+      <div class="mock-playing-info">
+        <div class="mock-playing-title">Midnight Drive</div>
+        <div class="mock-playing-artist">Neon Highways</div>
+      </div>
+      <div class="mock-controls">
+        <div class="mock-ctrl">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#808080"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="#808080" stroke-width="2"/></svg>
+        </div>
+        <div class="mock-ctrl mock-ctrl-play">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </div>
+        <div class="mock-ctrl">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#808080"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="#808080" stroke-width="2"/></svg>
+        </div>
+      </div>
+      <div class="mock-progress">
+        <div class="mock-progress-bar"><div class="mock-progress-fill"></div></div>
+        <div class="mock-time"><span>1:26</span><span>3:47</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">Features</div>
+  <h2 class="section-title">Lightweight. Tagged.<br>Completely Free.</h2>
+  <p class="section-sub">Built in Rust from scratch. Fast, local, and smart enough to fix your library on its own.</p>
+
+  <div class="features-grid">
+    <div class="feature-card feature-card--hero">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+      </div>
+      <div class="feature-title">Auto-Tag Your Library</div>
+      <p class="feature-desc">Every time you open Resonant, it queries MusicBrainz to fix bad titles, missing artists, and wrong albums — automatically, in the background. No manual work ever.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <div class="feature-title">Instant Performance</div>
+      <p class="feature-desc">Written in Rust. Launches in under a second, uses barely any RAM, and never stutters — even on large libraries.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <div class="feature-title">Full Format Support</div>
+      <p class="feature-desc">Plays MP3, FLAC, OGG, and WAV out of the box. Tag reading with full metadata and album art support.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+      </div>
+      <div class="feature-title">Smart Playlists</div>
+      <p class="feature-desc">Create and manage playlists with drag-and-drop reordering. Click columns to sort by title, artist, album, or duration.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="feature-title">Fully Offline</div>
+      <p class="feature-desc">No accounts, no analytics, no subscriptions. Auto-tagging uses MusicBrainz only — your music files never leave your machine.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <div class="feature-title">Native Feel</div>
+      <p class="feature-desc">Rendered with OpenGL via egui. Crisp, responsive, pixel-perfect on any DPI — dark theme built in, no config needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section class="formats" id="formats">
+  <div class="formats-label">Supported Audio Formats</div>
+  <div class="formats-list">
+    <span class="format-tag">MP3</span>
+    <span class="format-tag">FLAC</span>
+    <span class="format-tag">OGG Vorbis</span>
+    <span class="format-tag">WAV</span>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate" id="donate">
+  <div class="donate-card">
+    <span class="donate-icon">♥</span>
+    <h2 class="donate-title">Support the project</h2>
+    <p class="donate-sub">Resonant is free and open source. If it saves you time or makes your music experience better, consider buying me a coffee — it keeps the project alive.</p>
+    <a href="https://ko-fi.com/resonantmusic" class="btn btn-primary btn-donate" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+      Donate
+    </a>
+  </div>
+</section>
+
+<!-- DOWNLOAD CTA -->
+<section class="download-cta" id="download">
+  <h2>Lightweight. Tagged.<br>Free.</h2>
+  <p>One installer. No accounts. No nag screens. Your library, properly tagged from day one.</p>
+  <a href="ResonantSetup.exe" class="btn btn-primary btn-download" download>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    Download Resonant 0.1.0
+  </a>
+  <div class="download-meta">
+    <span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+      Windows 10 / 11 — 64-bit
+    </span>
+    <span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      MIT License — Free forever
+    </span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-brand" href="#">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <rect width="512" height="512" rx="80" fill="#DC5040"/>
+      <circle cx="256" cy="256" r="140" fill="none" stroke="white" stroke-width="28"/>
+      <circle cx="256" cy="256" r="60"  fill="none" stroke="white" stroke-width="20"/>
+      <circle cx="256" cy="256" r="18"  fill="white"/>
+      <rect x="248" y="96" width="16" height="100" rx="8" fill="white"/>
+    </svg>
+    <span class="brand-text">Resonant</span>
+  </a>
+  <span class="footer-copy">© 2026 Resonant. MIT License.</span>
+  <div class="footer-links">
+    <a href="https://github.com/leonarman01/resonant">GitHub</a>
+    <a href="#donate">Donate</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
